@@ -8,7 +8,7 @@ It is a static web page: plain HTML, CSS and JavaScript, with no build step and 
 
 ## Changing the content
 
-The content lives in a Google Sheet, **FCS - Logic Model Data**. Edit the sheet and the page shows the change the next time it is opened, usually within a few minutes. The sheet's "How to edit" tab explains each tab and the rules that keep the page working.
+The content lives in a Google Sheet, **FCS Logic Model Data (Live)**, which FCS owns. Edit the sheet and the page shows the change the next time it is opened, usually within a few minutes. The sheet's "How to edit" tab explains each tab and the rules that keep the page working. The published date on the page comes from the Settings tab.
 
 The sheet must stay shared as "Anyone with the link can view." If the page can't read it, it falls back to the backup copy in `data/logic-model.js`, which is only as current as its last refresh.
 

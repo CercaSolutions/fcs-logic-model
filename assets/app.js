@@ -374,5 +374,12 @@ window.FCS_START = function () {
     img.addEventListener("error", function () { document.querySelectorAll(".logo").forEach(function (i) { i.remove(); }); document.getElementById("logo-text").hidden = false; });
   });
 
+  // Published date, from the Sheet's Settings tab (2026-12-01).
+  var pub = /^(\d{4})-(\d{2})-(\d{2})$/.exec(D.published || ""), pubEl = document.getElementById("published");
+  if (pub && pubEl) {
+    pubEl.textContent = "Published " + ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][+pub[2] - 1] + " " + (+pub[3]) + ", " + pub[1];
+    pubEl.hidden = false;
+  }
+
   render();
 };

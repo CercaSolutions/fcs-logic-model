@@ -4,9 +4,10 @@
   "use strict";
 
   var SHEET = {
-    id: "19ocfftmRSq6wIg-yln3qebcj8WpRpN-XDz75itSuxVs",
+    id: "18Eoqo6UctoFk5POXSwxjO9QHLIGf5DxQYdK_hf5SODQ",
     // Tab ids from each tab's URL (the number after gid=). Renaming a tab does not change them.
-    tabs: { Results: 101, Indicators: 102, Measures: 103, Programs: 104, Partners: 105, Dependencies: 106 },
+    tabs: { Results: 1845415664, Indicators: 913990986, Measures: 1926309775, Programs: 1013408758, Partners: 1028812249, Dependencies: 1252192126 },
+    settingsTab: 107, // holds the published date; the page still works without it
     timeoutMs: 8000
   };
 
@@ -149,12 +150,15 @@
 
   function load() {
     var names = Object.keys(SHEET.tabs);
-    var all = Promise.all(names.map(function (n) { return fetchTab(n, SHEET.tabs[n]); }));
+    var settings = fetchTab("Settings", SHEET.settingsTab).catch(function () { return []; });
+    var all = Promise.all(names.map(function (n) { return fetchTab(n, SHEET.tabs[n]); }).concat(settings));
     var timer = new Promise(function (_, reject) { setTimeout(function () { reject(new Error("timed out")); }, SHEET.timeoutMs); });
     return Promise.race([all, timer]).then(function (lists) {
       var t = {};
       names.forEach(function (n, i) { t[n] = lists[i]; });
-      return build(t);
+      var m = build(t);
+      lists[names.length].forEach(function (r) { if ((r.setting || "").toLowerCase() === "published") m.published = r.value; });
+      return m;
     });
   }
 
@@ -165,6 +169,7 @@
     D.partnerTypes = m.partnerTypes;
     D.dependencies.columns = m.depColumns;
     D.dependencies.rows = m.depRows;
+    D.published = m.published || "";
     D.source = "sheet";
   }
 
